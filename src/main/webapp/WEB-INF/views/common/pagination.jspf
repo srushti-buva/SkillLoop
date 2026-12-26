@@ -1,0 +1,15 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<c:if test="${totalPages > 1}">
+  <nav class="mt-3"><ul class="pagination flex-wrap">
+    <c:forEach begin="1" end="${totalPages}" var="n">
+      <c:url var="link" value="">
+        <c:param name="page" value="${n}"/>
+        <c:param name="keyword" value="${param.keyword}"/>
+        <c:param name="category" value="${param.category}"/>
+        <c:param name="status" value="${param.status}"/>
+      </c:url>
+      <li class="page-item ${n == requestScope.page ? 'active' : ''}"><a class="page-link" href="${fn:escapeXml(link)}">${n}</a></li>
+    </c:forEach>
+  </ul></nav>
+</c:if>

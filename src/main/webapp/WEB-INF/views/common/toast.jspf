@@ -1,0 +1,8 @@
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <c:if test="${not empty flashSuccess}">
+    <div class="toast text-bg-success"><div class="toast-body"><c:out value="${flashSuccess}"/></div></div>
+  </c:if>
+  <c:if test="${not empty flashError}">
+    <div class="toast text-bg-danger"><div class="toast-body"><c:out value="${flashError}"/></div></div>
+  </c:if>
+</div>

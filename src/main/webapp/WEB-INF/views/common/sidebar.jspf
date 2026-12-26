@@ -1,0 +1,33 @@
+<div class="d-lg-none brand-bar p-2">
+  <button class="btn btn-light btn-sm" data-bs-toggle="offcanvas" data-bs-target="#side">&#9776; Menu</button>
+</div>
+<div class="d-lg-flex">
+  <aside id="side" class="offcanvas-lg offcanvas-start sidebar">
+    <div class="offcanvas-body flex-column p-3">
+      <a class="h4 text-white text-decoration-none mb-3" href="${ctx}/home">SkillLoop</a>
+      <nav class="nav flex-column">
+      <a class="nav-link" href="${ctx}/dashboard">Dashboard</a>
+      <a class="nav-link" href="${ctx}/profile">My Profile</a>
+      <a class="nav-link" href="${ctx}/skills">My Skills</a>
+      <a class="nav-link" href="${ctx}/skills/add">Add Skill</a>
+      <a class="nav-link" href="${ctx}/recommendations">Recommendations</a>
+      <a class="nav-link" href="${ctx}/requests">Skill Requests</a>
+      <a class="nav-link" href="${ctx}/notifications">Notifications</a>
+      <a class="nav-link" href="${ctx}/projects/create">Create Project</a>
+      <a class="nav-link" href="${ctx}/projects">Explore Projects</a>
+      <a class="nav-link" href="${ctx}/portfolio">Portfolio</a>
+      <a class="nav-link" href="${ctx}/reviews">Reviews</a>
+      <a class="nav-link" href="${ctx}/credits">Skill Credits</a>
+      <c:if test="${sessionScope.currentUser.role == 'ADMIN'}">
+      <a class="nav-link" href="${ctx}/admin/dashboard">Admin Dashboard</a>
+      <a class="nav-link" href="${ctx}/admin/users">Users and Reports</a>
+      <a class="nav-link" href="${ctx}/admin/content">Skills and Projects</a>
+      </c:if>
+      </nav>
+      <form method="post" action="${ctx}/logout" class="mt-3">
+        <input type="hidden" name="csrfToken" value="${sessionScope.csrfToken}">
+        <button class="btn btn-outline-light btn-sm">Logout</button>
+      </form>
+    </div>
+  </aside>
+  <main class="flex-grow-1 p-3 p-lg-4">

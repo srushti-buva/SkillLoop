@@ -1,0 +1,21 @@
+<nav class="navbar navbar-expand-lg navbar-dark brand-bar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="${ctx}/home"><img src="${ctx}/assets/images/logo.svg" width="28" alt=""> SkillLoop</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li><a class="nav-link" href="${ctx}/about">About</a></li>
+        <li><a class="nav-link" href="${ctx}/how-it-works">How It Works</a></li>
+        <li><a class="nav-link" href="${ctx}/explore-skills">Explore Skills</a></li>
+        <li><a class="nav-link" href="${ctx}/contact">Contact</a></li>
+        <c:choose>
+          <c:when test="${empty sessionScope.currentUser}">
+            <li><a class="nav-link" href="${ctx}/login">Login</a></li>
+            <li><a class="btn btn-light ms-lg-2" href="${ctx}/register">Join Free</a></li>
+          </c:when>
+          <c:otherwise><li><a class="btn btn-light ms-lg-2" href="${ctx}/dashboard">Dashboard</a></li></c:otherwise>
+        </c:choose>
+      </ul>
+    </div>
+  </div>
+</nav>
