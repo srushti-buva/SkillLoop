@@ -7,7 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Creates JDBC connections using db.properties. */
+/** Creates JDBC connections using environment variables or db.properties. */
 public final class DBConnection {
     private static final Properties PROPS = new Properties();
 
@@ -27,8 +27,13 @@ public final class DBConnection {
     }
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(PROPS.getProperty("db.url"),
-                PROPS.getProperty("db.username"), PROPS.getProperty("db.password"));
+        return DriverManager.getConnection(setting("DB_URL", "db.url"),
+                setting("DB_USERNAME", "db.username"), setting("DB_PASSWORD", "db.password"));
+    }
+
+    private static String setting(String env, String key) {
+        String value = System.getenv(env);
+        return value != null ? value : PROPS.getProperty(key);
     }
 
     public static String getProperty(String key) {
